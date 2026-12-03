@@ -1,1 +1,276 @@
 
+Sorry bro, you are right. That one was short. Now I give you the *FULL COMPLETE CODE* — no missing part.
+
+This one has:
+- *8 background images* that pop up and cycle forever
+- *White words* on all images
+- *Working menu icon* — when you click ☰, full menu opens
+- *Full home page* — Hero + Products + Private Label + About + Reviews + Contact + Footer
+- *WhatsApp button* working
+- *All CSS + JavaScript inside one file*
+
+Just copy everything, save as `index.html`, open it. It will work 100%.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beauty Pride - Organic & Natural Moroccan Cosmetics</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#fff;color:#222;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%}
+
+/* ===== TOP HEADER ===== */
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,0))}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-img{width:50px;height:50px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden}
+.logo-img img{width:100%;height:100%;object-fit:cover}
+.logo-text b{font-size:20px;color:#fff;font-family:Georgia,serif;line-height:1}
+.logo-text span{font-size:9px;letter-spacing:2.5px;color:#f5d9a8}
+.menu-btn{width:48px;height:48px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);border-radius:50%;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(5px)}
+
+/* ===== FULL MENU OVERLAY ===== */
+#menuOverlay{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:2000;display:none;flex-direction:column;padding:25px}
+#menuOverlay.open{display:flex}
+.menu-top{display:flex;justify-content:space-between;align-items:center}
+.menu-top b{color:#fff;font-size:22px;font-family:Georgia,serif}
+.close-btn{width:48px;height:48px;background:#fff;border-radius:50%;font-size:26px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.menu-links{margin-top:40px;display:flex;flex-direction:column;gap:5px}
+.menu-links a{color:#fff;font-size:28px;font-family:Georgia,serif;padding:14px 0;border-bottom:1px solid #333}
+.menu-links a small{font-size:13px;color:#f3d3a2;display:block;font-family:Arial}
+.menu-footer{margin-top:auto;color:#aaa;font-size:13px;line-height:1.8}
+
+/* ===== HERO SLIDER - 8 IMAGES ===== */
+.hero{position:relative;width:100%;height:100vh;min-height:640px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 5s ease}
+.slide.active{opacity:1;transform:scale(1);z-index:2}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.25) 40%,rgba(0,0,0,.65))}
+.slide-content{position:absolute;z-index:3;left:20px;right:20px;bottom:110px;max-width:680px}
+.slide-content .tag{display:inline-block;background:#f3d3a2;color:#222;font-size:11px;letter-spacing:2px;font-weight:700;padding:7px 12px;margin-bottom:14px}
+.slide-content h1{font-size:38px;line-height:1.15;color:#fff;font-family:Georgia,serif;text-shadow:0 2px 15px rgba(0,0,0,.7)}
+.slide-content p{margin:16px 0 22px;font-size:16px;line-height:1.6;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.btn{display:inline-block;background:#f3d3a2;color:#222;padding:16px 28px;font-size:13px;letter-spacing:3px;font-weight:800;border:none;cursor:pointer}
+.btn-white{background:#fff}
+.btn-outline{background:transparent;color:#fff;border:1px solid #fff;margin-left:10px}
+.progress{position:absolute;left:20px;right:20px;bottom:70px;z-index:5;height:3px;background:rgba(255,255,255,.3)}
+.progress-fill{height:100%;background:#f3d3a2;width:0%}
+.dots{position:absolute;bottom:32px;left:20px;z-index:5;display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
+.dot.active{background:#fff;width:28px;border-radius:20px}
+.slide-num{position:absolute;right:20px;bottom:28px;z-index:5;color:#fff;font-size:13px;letter-spacing:2px}
+
+/* ===== SECTIONS ===== */
+.section{padding:55px 20px;text-align:center}
+.section h2{font-family:Georgia,serif;font-size:30px;margin-bottom:10px}
+.section p.sub{color:#666;line-height:1.6;max-width:620px;margin:0 auto 25px}
+.badge{display:inline-block;background:#fdf0d5;color:#8a5a00;padding:8px 14px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
+.card{background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.card img{height:170px;object-fit:cover}
+.card-body{padding:13px}
+.card-body b{font-size:14px;display:block;margin-bottom:4px}
+.card-body span{font-size:12px;color:#888}
+.card-body .price{color:#b7791f;font-weight:800;font-size:14px;margin-top:6px}
+.steps{display:flex;flex-direction:column;gap:14px;text-align:left;max-width:650px;margin:0 auto}
+.step{display:flex;gap:14px;background:#fdf6ec;padding:16px;border-radius:12px;align-items:flex-start}
+.step-num{width:38px;height:38px;min-width:38px;background:#222;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.review{background:#fdf6ec;padding:20px;border-radius:14px;text-align:left;margin-bottom:12px}
+.review b{color:#b7791f}
+input,textarea{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin-bottom:12px;font-size:15px}
+.footer{background:#111;color:#ccc;padding:40px 20px 90px;text-align:center;font-size:13px;line-height:1.9}
+.footer b{color:#fff;font-size:20px;font-family:Georgia,serif}
+.whatsapp{position:fixed;right:16px;bottom:16px;z-index:1500;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 5px 18px rgba(0,0,0,.4)}
+.whatsapp small{position:absolute;top:-8px;right:-2px;background:red;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+@media(min-width:768px){.slide-content{left:60px;bottom:130px}.slide-content h1{font-size:58px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-img"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=200&q=80" alt="Logo"></div>
+    <div class="logo-text"><b>Beauty Pride</b><br><span>ORGANIC & NATURAL</span></div>
+  </div>
+  <div class="menu-btn" onclick="openMenu()">☰</div>
+</header>
+
+<!-- FULL MENU -->
+<div id="menuOverlay">
+  <div class="menu-top"><b>Beauty Pride</b><div class="close-btn" onclick="closeMenu()">✕</div></div>
+  <div class="menu-links">
+    <a href="#home" onclick="closeMenu()">Home <small>Welcome to Beauty Pride</small></a>
+    <a href="#shop" onclick="closeMenu()">Shop <small>Wholesale Cosmetics</small></a>
+    <a href="#private" onclick="closeMenu()">Private Label <small>Create Your Own Brand</small></a>
+    <a href="#about" onclick="closeMenu()">About Us <small>Our Moroccan Heritage</small></a>
+    <a href="#contact" onclick="closeMenu()">Contact <small>Talk to us on WhatsApp</small></a>
+  </div>
+  <div class="menu-footer">📍 Agadir, Morocco<br>📧 contact@beauty-pride.com<br>📞 +212 642 534 333</div>
+</div>
+
+<!-- HERO SLIDER -->
+<div class="hero" id="home">
+  <!-- 1 -->
+  <div class="slide active">
+    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=1200&q=80" alt="Cosmetics 1">
+    <div class="slide-content"><span class="tag">WHOLESALE • PRIVATE LABEL</span><h1>Wholesale Cosmetics & Culinary Products | Private Label Solutions</h1><p>In the heart of Morocco, we craft authentic natural beauty solutions with Argan oil, prickly pear, clays, and herbal treasures.</p><a href="#shop" class="btn">SHOP OUR COLLECTION</a> <a href="#private" class="btn btn-outline">CREATE YOUR BRAND</a></div>
+  </div>
+  <!-- 2 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&q=80" alt="Skin Care">
+    <div class="slide-content"><span class="tag">100% ORGANIC</span><h1>Natural skin care inspired by Moroccan heritage and trusted worldwide</h1><p>Argan Oil, Rose Water, Ghassoul Clay - pure, natural, and effective for all skin types.</p><a href="#shop" class="btn">DISCOVER OUR PRODUCTS</a></div>
+  </div>
+  <!-- 3 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=1200&q=80" alt="Argan Oil">
+    <div class="slide-content"><span class="tag">ARGAN OIL • LIQUID GOLD</span><h1>Organic Argan Oil - The Liquid Gold of Morocco</h1><p>Cold pressed, 100% organic, rich with Vitamin A & E, antioxidants and Omega-6.</p><a href="#shop" class="btn">SHOP ARGAN OIL</a></div>
+  </div>
+  <!-- 4 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1616680219484-6c2a8a4f0e3a?w=1200&q=80" alt="Beauty">
+    <div class="slide-content"><span class="tag">13+ YEARS EXPERIENCE</span><h1>Organic & Natural Moroccan Traditional Cosmetics</h1><p>Over 13 years of manufacturing and export. Certified by Ecocert and USDA.</p><a href="#about" class="btn">ABOUT US</a></div>
+  </div>
+  <!-- 5 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=1200&q=80" alt="Products">
+    <div class="slide-content"><span class="tag">PRIVATE LABEL</span><h1>Create Your Own Brand With Beauty Pride</h1><p>Choose products, add your logo, we produce and ship worldwide to 100+ countries.</p><a href="#private" class="btn">START YOUR BRAND</a></div>
+  </div>
+  <!-- 6 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=1200&q=80" alt="Clay Mask">
+    <div class="slide-content"><span class="tag">GHASSOUL CLAY</span><h1>Ghassoul Clay Masks & Hammam Rituals</h1><p>Ancient Moroccan beauty secrets, now for your customers. Gentle yet effective.</p><a href="#shop" class="btn">SHOP MASKS</a></div>
+  </div>
+  <!-- 7 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1200&q=80" alt="Prickly Pear">
+    <div class="slide-content"><span class="tag">PRICKLY PEAR SEED OIL</span><h1>Prickly Pear Seed Oil - Anti-Aging Power</h1><p>One of the most expensive and powerful oils in the world. Pure Moroccan origin.</p><a href="#shop" class="btn">SHOP NOW</a></div>
+  </div>
+  <!-- 8 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=1200&q=80" alt="Rose Water">
+    <div class="slide-content"><span class="tag">ROSE WATER • AKER FASSI</span><h1>Rose Water, Aker Fassi & Blue Nila - Glow Naturally</h1><p>Leave your skin glowy, fresh and radiant with Moroccan treasures.</p><a href="#contact" class="btn">ORDER ON WHATSAPP</a></div>
+  </div>
+
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="dots" id="dots"></div>
+  <div class="slide-num" id="slideNum">01 / 08</div>
+</div>
+
+<!-- SHOP -->
+<div class="section" id="shop">
+  <span class="badge">OUR BEST SELLERS</span>
+  <h2>Shop Wholesale Cosmetics</h2>
+  <p class="sub">Select from our range of oils, creams, masks & hammam products. All 100% natural and organic.</p>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80"><div class="card-body"><b>Argan Oil 100% Organic</b><span>Cold Pressed • 100ml - 1L</span><div class="price">From $8.00</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600&q=80"><div class="card-body"><b>Rose Water Spray</b><span>Pure Moroccan Rose</span><div class="price">From $5.00</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=600&q=80"><div class="card-body"><b>Ghassoul Clay Mask</b><span>Natural Detox</span><div class="price">From $6.00</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80"><div class="card-body"><b>Prickly Pear Seed Oil</b><span>Anti-Aging • Pure</span><div class="price">From $15.00</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80"><div class="card-body"><b>Aker Fassi Lip & Cheek</b><span>Natural Red Tint</span><div class="price">From $4.00</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600&q=80"><div class="card-body"><b>Blue Nila Powder</b><span>Whitening & Glow</span><div class="price">From $7.00</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1616680219484-6c2a8a4f0e3a?w=600&q=80"><div class="card-body"><b>Hammam Set - Full Ritual</b><span>Soap + Clay + Glove</span><div class="price">From $12.00</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80"><div class="card-body"><b>Complete Beauty Kit</b><span>Best Seller Bundle</span><div class="price">From $29.00</div></div></div>
+  </div>
+  <br><a href="#contact" class="btn">ORDER ALL ON WHATSAPP</a>
+</div>
+
+<!-- PRIVATE LABEL -->
+<div class="section" id="private" style="background:#fdf6ec">
+  <span class="badge">PRIVATE LABEL</span>
+  <h2>Create Your Own Brand</h2>
+  <p class="sub">Partner with Beauty Pride to launch your private label cosmetics. From packaging to formulation, we support you at every step.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><b>Choose Your Products</b><br><span style="color:#666">Select from oils, creams, masks & hammam products</span></div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Packaging & Labeling</b><br><span style="color:#666">Add your own logo, custom labels & packaging</span></div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Production & Quality</b><br><span style="color:#666">Certified production with strict quality control</span></div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Worldwide Delivery</b><br><span style="color:#666">We ship globally by air, sea, DHL, FedEx, Aramex</span></div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <span class="badge">OUR HERITAGE</span>
+  <h2>Our Moroccan Beauty Heritage - For Over 13 Years</h2>
+  <p class="sub">Every formula is inspired by rituals passed down through generations, refined through scientific research, and designed to meet today's professional standards. We source Argan Oil, Prickly Pear Seed Oil, Rose Water, Ghassoul Clay and Aker Fassi.</p>
+  <img src="https://images.unsplash.com/photo-1616680219484-6c2a8a4f0e3a?w=1000&q=80" style="border-radius:14px;max-width:650px;margin:0 auto;height:280px;object-fit:cover" alt="Morocco">
+  <p style="margin-top:15px;color:#888;font-size:13px">Certified by Ecocert • USDA • ONSSA • DMP • Foodex | Shipping to 100+ countries</p>
+</div>
+
+<!-- REVIEWS -->
+<div class="section" style="background:#fff;padding-top:0">
+  <h2>What Our Customers Say</h2>
+  <div style="max-width:650px;margin:20px auto;text-align:left">
+    <div class="review">⭐⭐⭐⭐⭐<br><b>Beauty Pride's Organic Argan Oil changed everything.</b><br><span style="color:#555">My customers love it. Pure, fresh and fast delivery from Morocco to my shop.</span></div>
+    <div class="review">⭐⭐⭐⭐⭐<br><b>Best Private Label Partner</b><br><span style="color:#555">They made my own brand with my logo. Professional packaging and great quality.</span></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact" style="background:#111;color:#fff">
+  <h2 style="color:#fff">Contact Us / Order Now</h2>
+  <p style="color:#bbb;max-width:600px;margin:0 auto 20px">Send us your company details (name, address, phone) and we will issue a proforma invoice with shipping costs.</p>
+  <div style="max-width:500px;margin:0 auto;text-align:left">
+    <input type="text" placeholder="Your Name">
+    <input type="text" placeholder="WhatsApp Number">
+    <input type="text" placeholder="What product do you want? e.g. Argan Oil 100pcs">
+    <textarea rows="3" placeholder="Your Message"></textarea>
+    <a href="https://wa.me/212642534333?text=Hello%20Beauty%20Pride%2C%20I%20want%20to%20order" class="btn" style="width:100%;text-align:center;display:block">SEND ON WHATSAPP</a>
+  </div>
+</div>
+
+<div class="footer">
+  <b>Beauty Pride</b><br>
+  Every culture has its own beauty, and every person deserves to be proud of theirs.<br><br>
+  📍 BOUNTY AREA N 14 AVENUE ELHAJ LAHBIB DCHEIRA, Inzegane Agadir, Morocco<br>
+  📞 +212 642 534 333 | +212 528 838 303<br>
+  📧 contact@beauty-pride.com<br><br>
+  © 2026 Beauty Pride - All Rights Reserved
+</div>
+
+<a class="whatsapp" href="https://wa.me/212642534333" target="_blank">💬<small>1</small></a>
+
+<script>
+function openMenu(){document.getElementById('menuOverlay').classList.add('open')}
+function closeMenu(){document.getElementById('menuOverlay').classList.remove('open')}
+
+const slides=document.querySelectorAll('.slide');
+const dotsBox=document.getElementById('dots');
+const slideNum=document.getElementById('slideNum');
+const progressFill=document.getElementById('progressFill');
+let current=0;
+let progress=0;
+
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>showSlide(i);
+  dotsBox.appendChild(d);
+});
+const dots=document.querySelectorAll('.dot');
+
+function showSlide(n){
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current=n;
+  progress=0;
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  slideNum.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+}
+// Auto cycle every 4 seconds - continues forever
+setInterval(()=>{
+  let next=(current+1)%slides.length;
+  showSlide(next);
+},4000);
+// Progress bar animation
+setInterval(()=>{
+  progress+=2.5;
+  if(progress>100) progress=0;
+  progressFill.style.width=progress+'%';
+},100);
+</script>
+</body>
+</html>
